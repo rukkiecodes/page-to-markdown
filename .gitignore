@@ -1,0 +1,25 @@
+# Generated output from the scripts / extension
+json/
+markdown/
+documentation/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node (only used transiently for testing the extension)
+node_modules/
+package-lock.json
+
+# Local Claude Code settings (machine-specific)
+.claude/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

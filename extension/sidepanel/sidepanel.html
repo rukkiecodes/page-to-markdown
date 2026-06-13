@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocGrab</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="" width="22" height="22" />
+        <h1>DocGrab</h1>
+      </div>
+      <p class="tagline">Save docs as Markdown or JSON, into a folder you pick.</p>
+    </header>
+
+    <!-- Destination folder -->
+    <section class="card" id="folder-card">
+      <div class="card-row">
+        <div class="card-label">
+          <span class="dot" id="folder-dot" aria-hidden="true"></span>
+          Destination folder
+        </div>
+        <button class="btn ghost small" id="change-folder-btn" hidden>Change</button>
+      </div>
+      <p class="folder-path" id="folder-path">No folder chosen yet.</p>
+      <button class="btn primary block" id="pick-folder-btn">Choose folder…</button>
+      <button class="btn block" id="reconnect-btn" hidden>Reconnect "<span id="reconnect-name"></span>"</button>
+    </section>
+
+    <!-- Format -->
+    <section class="card">
+      <div class="card-label">Output format</div>
+      <div class="format-options">
+        <label class="check">
+          <input type="checkbox" id="fmt-md" checked />
+          <span>Markdown <code>.md</code></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="fmt-json" />
+          <span>JSON <code>.json</code></span>
+        </label>
+      </div>
+      <label class="check toggle-row">
+        <input type="checkbox" id="strip-ads" checked />
+        <span>Remove ads &amp; noise <small>(cookie banners, popups, ad slots)</small></span>
+      </label>
+    </section>
+
+    <!-- Mode tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" id="tab-page" role="tab" aria-selected="true">This page</button>
+      <button class="tab" id="tab-crawl" role="tab" aria-selected="false">Crawl site</button>
+    </nav>
+
+    <!-- Single page -->
+    <section class="panel" id="panel-page" role="tabpanel">
+      <p class="hint">Converts the page open in the active tab using its fully-rendered DOM.</p>
+      <div class="current-url" id="current-url" title="">—</div>
+      <button class="btn primary block" id="download-page-btn">Download this page</button>
+    </section>
+
+    <!-- Crawl -->
+    <section class="panel" id="panel-crawl" role="tabpanel" hidden>
+      <label class="field">
+        <span>Start URL</span>
+        <input type="url" id="crawl-url" placeholder="https://docs.example.com/" autocomplete="off" />
+      </label>
+      <p class="hint" id="scope-hint">Only pages under this path are followed.</p>
+
+      <div class="field-grid">
+        <label class="field">
+          <span>Parallel tabs</span>
+          <input type="number" id="crawl-concurrency" value="3" min="1" max="8" />
+        </label>
+        <label class="field">
+          <span>Delay (s)</span>
+          <input type="number" id="crawl-delay" value="0.5" min="0" step="0.1" />
+        </label>
+        <label class="field">
+          <span>Page limit</span>
+          <input type="number" id="crawl-limit" value="50" min="0" placeholder="0 = ∞" />
+        </label>
+      </div>
+
+      <div class="crawl-actions">
+        <button class="btn primary block" id="start-crawl-btn">Start crawl</button>
+        <button class="btn danger block" id="stop-crawl-btn" hidden>Stop</button>
+      </div>
+
+      <div class="progress" id="crawl-progress" hidden>
+        <div class="stat-row">
+          <span class="stat"><strong id="stat-saved">0</strong> saved</span>
+          <span class="stat"><strong id="stat-queued">0</strong> queued</span>
+          <span class="stat"><strong id="stat-active">0</strong> active</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Status + log -->
+    <section class="status" id="status" role="status" aria-live="polite"></section>
+    <section class="log-wrap">
+      <details>
+        <summary>Activity log</summary>
+        <pre class="log" id="log"></pre>
+      </details>
+    </section>
+
+    <footer class="app-footer">
+      Pages are read from your open browser — JS-rendered docs work.
+    </footer>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
