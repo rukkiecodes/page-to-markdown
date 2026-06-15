@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DocGrab — Privacy Policy</title>
+  <meta name="description" content="Privacy policy for the DocGrab Chrome extension. DocGrab collects nothing, transmits nothing, and processes everything locally in your browser." />
+  <style>
+    :root {
+      --bg: #0f1115; --surface: #181b22; --border: #2b303b;
+      --text: #e6e9ef; --muted: #9aa3b2; --accent: #8b7bff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 56px 22px 96px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    header .mark { width: 44px; height: 44px; border-radius: 11px; flex: none;
+      background: linear-gradient(160deg, #6d5bf5, #4b3fd6);
+      display: grid; place-items: center; }
+    header .mark svg { width: 26px; height: 26px; }
+    h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
+    .updated { color: var(--muted); font-size: 14px; margin: 4px 0 34px; }
+    h2 { font-size: 20px; margin: 38px 0 12px; letter-spacing: -0.01em; }
+    p, li { color: #d7dbe4; }
+    a { color: var(--accent); }
+    .lead { font-size: 18px; color: var(--text); }
+    .card { background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px; margin: 20px 0; }
+    .card strong { color: #fff; }
+    ul { padding-left: 22px; }
+    li { margin: 7px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+      vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13.5px; background: #20242e; padding: 2px 6px; border-radius: 6px;
+      color: #c7ccd6; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3v11M12 14l-4.2-4.2M12 14l4.2-4.2" stroke="#fff" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 19.5h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <h1>DocGrab — Privacy Policy</h1>
+    </header>
+    <p class="updated">Last updated: 15 June 2026</p>
+
+    <p class="lead">DocGrab (“the extension”) is a browser tool that converts web pages you
+      are already viewing into Markdown or JSON files and saves them into a folder you choose
+      on your own computer.</p>
+
+    <div class="card">
+      <p style="margin:0"><strong>The short version:</strong> DocGrab does not collect,
+      transmit, sell, or share any personal data. Everything it does happens locally inside
+      your browser and on your own disk. There are no analytics, no tracking, no remote
+      servers, and no third-party code.</p>
+    </div>
+
+    <h2>What the extension accesses</h2>
+    <ul>
+      <li><strong>Page content of the active tab</strong> (and, during a crawl, pages under
+        the start URL you provide). The extension reads the already-rendered HTML so it can
+        convert it to Markdown/JSON. This content is processed in memory and written only to
+        the local folder you selected. It is never sent anywhere.</li>
+      <li><strong>The destination folder you pick</strong>, chosen via the browser’s File
+        System Access API. A reference to that folder (a “directory handle”) is stored in your
+        browser’s local IndexedDB so you don’t have to re-pick it every session. The folder’s
+        contents are never read back or transmitted.</li>
+      <li><strong>Your settings.</strong> Output format, the “remove ads &amp; noise” toggle,
+        and crawl options are stored with <code>chrome.storage.local</code> on your device
+        only.</li>
+    </ul>
+
+    <h2>What the extension does NOT do</h2>
+    <ul>
+      <li>It does not collect personally identifiable information.</li>
+      <li>It does not transmit any data off your device to us or to any third party.</li>
+      <li>It does not use analytics, advertising, or tracking of any kind.</li>
+      <li>It does not load or execute remote code.</li>
+      <li>It does not sell or share data — there is no data to sell or share.</li>
+    </ul>
+
+    <h2>Permissions, and why they’re needed</h2>
+    <table>
+      <tr><th>Permission</th><th>Why it’s used</th></tr>
+      <tr><td><code>activeTab</code> / <code>scripting</code></td><td>Read and convert the page in the current tab.</td></tr>
+      <tr><td><code>tabs</code></td><td>Open background tabs to render pages during a site crawl.</td></tr>
+      <tr><td>Host permissions<br><code>http://*/*</code>, <code>https://*/*</code></td><td>So you can capture or crawl documentation on any site you visit. The extension only reads a site when you explicitly start a capture or crawl.</td></tr>
+      <tr><td><code>sidePanel</code></td><td>Provides the extension’s user interface.</td></tr>
+      <tr><td><code>storage</code></td><td>Remember your settings between sessions.</td></tr>
+    </table>
+
+    <h2>Data retention</h2>
+    <p>The only persisted data is your settings and the reference to your chosen folder, both
+      stored locally. Removing the extension clears them. The Markdown/JSON files DocGrab
+      writes are ordinary files you own and control.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:tabilarissa6@gmail.com">tabilarissa6@gmail.com</a></p>
+
+    <footer>
+      This policy applies to the DocGrab browser extension. ·
+      <a href="https://github.com/rukkiecodes/page-to-markdown">Source on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
